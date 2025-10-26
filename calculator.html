@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CGPA Calculator - University Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <a href="index.html" style="text-decoration: none; color: inherit;"><span>University Portal</span></a>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="courses.html" class="nav-link">Courses</a></li>
+                    <li><a href="facilities.html" class="nav-link">Facilities</a></li>
+                    <li><a href="admissions.html" class="nav-link">Admissions</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li><a href="calculator.html" class="nav-link active">CGPA Calculator</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>CGPA Calculator</h1>
+            <p>Calculate your Grade Point Average easily</p>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="calculator-section">
+        <div class="container">
+            <div class="calculator-wrapper">
+                <div class="calculator-tabs">
+                    <button class="tab-btn active" data-tab="semester">Semester GPA</button>
+                    <button class="tab-btn" data-tab="cgpa">CGPA Calculator</button>
+                </div>
+
+                <!-- Semester GPA Calculator -->
+                <div class="calculator-content active" id="semester-tab">
+                    <div class="calculator-card">
+                        <h2><i class="fas fa-calculator"></i> Semester GPA Calculator</h2>
+                        <p class="calculator-description">Enter your courses, credits, and grades for this semester</p>
+                        
+                        <div id="courses-container">
+                            <div class="course-row">
+                                <input type="text" class="course-name" placeholder="Course Name" required>
+                                <input type="number" class="course-credits" placeholder="Credits" min="1" max="10" required>
+                                <select class="course-grade" required>
+                                    <option value="">Select Grade</option>
+                                    <option value="4.0">A+ (4.0)</option>
+                                    <option value="4.0">A (4.0)</option>
+                                    <option value="3.7">A- (3.7)</option>
+                                    <option value="3.3">B+ (3.3)</option>
+                                    <option value="3.0">B (3.0)</option>
+                                    <option value="2.7">B- (2.7)</option>
+                                    <option value="2.3">C+ (2.3)</option>
+                                    <option value="2.0">C (2.0)</option>
+                                    <option value="1.7">C- (1.7)</option>
+                                    <option value="1.3">D+ (1.3)</option>
+                                    <option value="1.0">D (1.0)</option>
+                                    <option value="0.0">F (0.0)</option>
+                                </select>
+                                <button class="remove-course" onclick="removeCourse(this)"><i class="fas fa-times"></i></button>
+                            </div>
+                        </div>
+                        
+                        <div class="calculator-actions">
+                            <button class="btn btn-secondary" onclick="addCourse()">
+                                <i class="fas fa-plus"></i> Add Course
+                            </button>
+                            <button class="btn btn-primary" onclick="calculateSemesterGPA()">
+                                <i class="fas fa-calculator"></i> Calculate GPA
+                            </button>
+                            <button class="btn btn-secondary" onclick="clearSemester()">
+                                <i class="fas fa-redo"></i> Clear All
+                            </button>
+                        </div>
+
+                        <div id="semester-result" class="result-box" style="display: none;">
+                            <h3>Semester GPA Result</h3>
+                            <div class="result-content">
+                                <div class="result-item">
+                                    <span>Total Credits:</span>
+                                    <span id="total-credits">0</span>
+                                </div>
+                                <div class="result-item">
+                                    <span>Total Grade Points:</span>
+                                    <span id="total-points">0.00</span>
+                                </div>
+                                <div class="result-item highlight">
+                                    <span>Semester GPA:</span>
+                                    <span id="semester-gpa">0.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CGPA Calculator -->
+                <div class="calculator-content" id="cgpa-tab">
+                    <div class="calculator-card">
+                        <h2><i class="fas fa-chart-line"></i> CGPA Calculator</h2>
+                        <p class="calculator-description">Enter GPA and credits for each semester to calculate your CGPA</p>
+                        
+                        <div id="semesters-container">
+                            <div class="semester-row">
+                                <h4>Semester 1</h4>
+                                <div class="semester-inputs">
+                                    <input type="number" class="semester-gpa" placeholder="GPA" min="0" max="4" step="0.01" required>
+                                    <input type="number" class="semester-credits" placeholder="Credits" min="1" required>
+                                    <button class="remove-semester" onclick="removeSemester(this)"><i class="fas fa-times"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="calculator-actions">
+                            <button class="btn btn-secondary" onclick="addSemester()">
+                                <i class="fas fa-plus"></i> Add Semester
+                            </button>
+                            <button class="btn btn-primary" onclick="calculateCGPA()">
+                                <i class="fas fa-calculator"></i> Calculate CGPA
+                            </button>
+                            <button class="btn btn-secondary" onclick="clearCGPA()">
+                                <i class="fas fa-redo"></i> Clear All
+                            </button>
+                        </div>
+
+                        <div id="cgpa-result" class="result-box" style="display: none;">
+                            <h3>CGPA Result</h3>
+                            <div class="result-content">
+                                <div class="result-item">
+                                    <span>Total Credits:</span>
+                                    <span id="cgpa-total-credits">0</span>
+                                </div>
+                                <div class="result-item">
+                                    <span>Total Grade Points:</span>
+                                    <span id="cgpa-total-points">0.00</span>
+                                </div>
+                                <div class="result-item highlight">
+                                    <span>CGPA:</span>
+                                    <span id="cgpa-value">0.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grade Guide -->
+                <div class="grade-guide">
+                    <h3><i class="fas fa-info-circle"></i> Grade Point Scale</h3>
+                    <div class="grade-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Grade</th>
+                                    <th>Grade Points</th>
+                                    <th>Percentage Range</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>A+ / A</td>
+                                    <td>4.0</td>
+                                    <td>90-100%</td>
+                                </tr>
+                                <tr>
+                                    <td>A-</td>
+                                    <td>3.7</td>
+                                    <td>85-89%</td>
+                                </tr>
+                                <tr>
+                                    <td>B+</td>
+                                    <td>3.3</td>
+                                    <td>80-84%</td>
+                                </tr>
+                                <tr>
+                                    <td>B</td>
+                                    <td>3.0</td>
+                                    <td>75-79%</td>
+                                </tr>
+                                <tr>
+                                    <td>B-</td>
+                                    <td>2.7</td>
+                                    <td>70-74%</td>
+                                </tr>
+                                <tr>
+                                    <td>C+</td>
+                                    <td>2.3</td>
+                                    <td>65-69%</td>
+                                </tr>
+                                <tr>
+                                    <td>C</td>
+                                    <td>2.0</td>
+                                    <td>60-64%</td>
+                                </tr>
+                                <tr>
+                                    <td>C-</td>
+                                    <td>1.7</td>
+                                    <td>55-59%</td>
+                                </tr>
+                                <tr>
+                                    <td>D+</td>
+                                    <td>1.3</td>
+                                    <td>50-54%</td>
+                                </tr>
+                                <tr>
+                                    <td>D</td>
+                                    <td>1.0</td>
+                                    <td>45-49%</td>
+                                </tr>
+                                <tr>
+                                    <td>F</td>
+                                    <td>0.0</td>
+                                    <td>Below 45%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>University Portal</h3>
+                    <p>Excellence in Education Since 1950</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="courses.html">Courses</a></li>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="calculator.html">CGPA Calculator</a></li>
+                        <li><a href="facilities.html">Facilities</a></li>
+                        <li><a href="#">Library</a></li>
+                        <li><a href="#">Research</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to get updates</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your Email">
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 University Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="calculator.js"></script>
+</body>
+</html>
+
